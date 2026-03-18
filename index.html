@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Delivery Prediction System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div>
+        <div class="logo-box">
+          <div class="logo-circle">FD</div>
+          <div>
+            <h2>Food Delivery</h2>
+            <div class="sidebar-subtitle">Prediction System</div>
+          </div>
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <button class="nav-btn active" onclick="showPage('dashboard', this)">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-btn" onclick="showPage('predict', this)">
+          <span class="nav-icon">⚡</span>
+          <span>Predict Delivery</span>
+        </button>
+
+        <button class="nav-btn" onclick="showPage('history', this)">
+          <span class="nav-icon">🕘</span>
+          <span>Prediction History</span>
+        </button>
+
+        <button class="nav-btn danger-btn" onclick="resetDatabase()">
+          <span class="nav-icon">🗑</span>
+          <span>Reset Database</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>IT20 Project System</p>
+        <small>Food Delivery Analytics</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="dashboard" class="page active">
+        <div class="hero">
+          <div class="hero-text">
+            <span class="hero-badge">Business Analytics Dashboard</span>
+            <h1>Food Delivery Analytics Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card metric-card">
+            <h3>Total Orders</h3>
+            <div class="value" id="totalOrders">6,000</div>
+            <small>Dataset records</small>
+          </div>
+          <div class="card metric-card">
+            <h3>Cities Covered</h3>
+            <div class="value">5+</div>
+            <small>Lahore, Karachi, Multan, Islamabad, Peshawar</small>
+          </div>
+          <div class="card metric-card">
+            <h3>Target Variable</h3>
+            <div class="value">Delivery Status</div>
+            <small>Delayed vs On-Time</small>
+          </div>
+          <div class="card metric-card highlight-card">
+            <h3>Recommended Model</h3>
+            <div class="value">Random Forest</div>
+            <small>Best overall performance</small>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">Business Context</div>
+            <div class="mini-card">
+              This dataset contains Foodpanda customer and order information including city, food item,
+              category, payment method, rating, and delivery status.
+            </div>
+            <div class="mini-card">
+              The main business goal is to identify which orders are more likely to be delayed so the company
+              can improve customer satisfaction and operational efficiency.
+            </div>
+
+            <div class="section-title mt-18">Sample Dataset Preview</div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>City</th>
+                    <th>Restaurant</th>
+                    <th>Category</th>
+                    <th>Rating</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Lahore</td>
+                    <td>KFC</td>
+                    <td>Fast Food</td>
+                    <td>4.5</td>
+                    <td><span class="status on-time">On-Time</span></td>
+                  </tr>
+                  <tr>
+                    <td>Karachi</td>
+                    <td>Subway</td>
+                    <td>Italian</td>
+                    <td>4.2</td>
+                    <td><span class="status delayed">Delayed</span></td>
+                  </tr>
+                  <tr>
+                    <td>Islamabad</td>
+                    <td>Pizza Hut</td>
+                    <td>Dessert</td>
+                    <td>4.7</td>
+                    <td><span class="status on-time">On-Time</span></td>
+                  </tr>
+                  <tr>
+                    <td>Multan</td>
+                    <td>McDonald's</td>
+                    <td>Continental</td>
+                    <td>4.0</td>
+                    <td><span class="status delayed">Delayed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="card mb-20">
+              <div class="section-title">Key Features</div>
+              <div class="mini-card">Delivery Distance</div>
+              <div class="mini-card">Preparation Time</div>
+              <div class="mini-card">Driver Availability</div>
+              <div class="mini-card">Peak-Hour Orders</div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">Business Insights</div>
+              <div class="mini-card">Longer routes increase delay risk.</div>
+              <div class="mini-card">Peak hours create delivery bottlenecks.</div>
+              <div class="mini-card">Driver shortage affects on-time performance.</div>
+              <div class="mini-card">Preparation time impacts customer satisfaction.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts">
+          <div class="card">
+            <div class="section-title">Orders by City</div>
+            <div class="bar-group"><div class="bar-label"><span>Lahore</span><span>20%</span></div><div class="bar"><span style="width:20%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Multan</span><span>21%</span></div><div class="bar"><span style="width:21%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Karachi</span><span>19%</span></div><div class="bar"><span style="width:19%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Islamabad</span><span>20%</span></div><div class="bar"><span style="width:20%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Peshawar</span><span>20%</span></div><div class="bar"><span style="width:20%"></span></div></div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">Popular Food Categories</div>
+            <div class="bar-group"><div class="bar-label"><span>Italian</span><span>21%</span></div><div class="bar"><span style="width:21%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Fast Food</span><span>20%</span></div><div class="bar"><span style="width:20%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Chinese</span><span>19%</span></div><div class="bar"><span style="width:19%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Continental</span><span>20%</span></div><div class="bar"><span style="width:20%"></span></div></div>
+            <div class="bar-group"><div class="bar-label"><span>Dessert</span><span>20%</span></div><div class="bar"><span style="width:20%"></span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="predict" class="page">
+        <div class="hero">
+          <div class="hero-text">
+            <span class="hero-badge">Prediction Module</span>
+            <h1>Predict Delivery Status</h1>
+            <p>
+              Fill out the order details below. The result will be saved automatically into the browser database
+              and shown in Prediction History.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Order Input Form</div>
+
+          <div class="form-grid">
+            <div>
+              <div class="form-group">
+                <label>Customer ID</label>
+                <input type="text" id="customerId" value="C6001" />
+              </div>
+
+              <div class="form-group">
+                <label>City</label>
+                <select id="city">
+                  <option>Lahore</option>
+                  <option>Karachi</option>
+                  <option>Islamabad</option>
+                  <option>Multan</option>
+                  <option>Peshawar</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Restaurant</label>
+                <select id="restaurant">
+                  <option>KFC</option>
+                  <option>Subway</option>
+                  <option>Pizza Hut</option>
+                  <option>McDonald's</option>
+                  <option>Burger King</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Food Category</label>
+                <select id="category">
+                  <option>Fast Food</option>
+                  <option>Italian</option>
+                  <option>Chinese</option>
+                  <option>Continental</option>
+                  <option>Dessert</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Payment Method</label>
+                <select id="paymentMethod">
+                  <option>Cash</option>
+                  <option>Card</option>
+                  <option>GCash</option>
+                  <option>Bank Transfer</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Customer Rating</label>
+                <input type="number" id="rating" value="4.0" step="0.1" min="1" max="5" />
+              </div>
+            </div>
+
+            <div>
+              <div class="form-group">
+                <label>Customer Age</label>
+                <input type="number" id="age" value="25" />
+              </div>
+
+              <div class="form-group">
+                <label>Order Amount</label>
+                <input type="number" id="amount" value="350" />
+              </div>
+
+              <div class="form-group">
+                <label>Delivery Distance (km)</label>
+                <input type="number" id="distance" value="6" />
+              </div>
+
+              <div class="form-group">
+                <label>Preparation Time (minutes)</label>
+                <input type="number" id="prep" value="25" />
+              </div>
+
+              <div class="form-group">
+                <label>Driver Availability</label>
+                <input type="number" id="driver" value="5" />
+              </div>
+
+              <div class="form-group">
+                <label>Peak Hour</label>
+                <select id="peak">
+                  <option>No</option>
+                  <option>Yes</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button class="predict-btn" id="predictBtn" onclick="predictDelivery()">Generate Prediction</button>
+          <div id="resultBox" class="result-box"></div>
+        </div>
+      </section>
+
+      <section id="history" class="page">
+        <div class="hero">
+          <div class="hero-text">
+            <span class="hero-badge">Stored Results</span>
+            <h1>Prediction History</h1>
+            <p>
+              All predictions are stored locally in your browser, so you can run this project in VS Code
+              without any database installation.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card metric-card">
+            <h3>Total Predictions</h3>
+            <div class="value" id="historyCount">0</div>
+            <small>Saved records</small>
+          </div>
+          <div class="card metric-card">
+            <h3>Delayed Predictions</h3>
+            <div class="value" id="delayedCount">0</div>
+            <small>High-risk deliveries</small>
+          </div>
+          <div class="card metric-card">
+            <h3>On-Time Predictions</h3>
+            <div class="value" id="ontimeCount">0</div>
+            <small>Likely successful deliveries</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="history-toolbar">
+            <div class="history-search">
+              <input type="text" id="searchInput" placeholder="Search by customer ID, city, restaurant..." oninput="renderHistory()" />
+            </div>
+
+            <div class="history-filter">
+              <select id="filterStatus" onchange="renderHistory()">
+                <option value="All">All Status</option>
+                <option value="Delayed">Delayed</option>
+                <option value="On-Time">On-Time</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-title">Saved Prediction Records</div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer ID</th>
+                  <th>City</th>
+                  <th>Restaurant</th>
+                  <th>Prediction</th>
+                  <th>Risk</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="historyTable">
+                <tr>
+                  <td colspan="7" class="empty-cell">No predictions yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
